@@ -1,0 +1,5 @@
+usuarios.json
+app.log
+venv/
+evidencias/
+__pycache__/
