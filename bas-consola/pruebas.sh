@@ -6,7 +6,8 @@ VERSION=${2:-vulnerable}
 mkdir -p evidencias
 BIT="evidencias/bitacora_${VERSION}_$(date +%Y%m%d_%H%M%S).txt"
 J=$(mktemp)
-reg(){ echo "$(date '+%F %T') | $1 | Kali 10.10.10.10 -> ${URL#http://} | $2" | tee -a "$BIT"; }
+ORIGEN="$(hostname) $(hostname -I | awk '{print $1}')"
+reg(){ echo "$(date '+%F %T') | $1 | $ORIGEN -> ${URL#http://} | $2" | tee -a "$BIT"; }
 
 curl -s -c "$J" -H 'Content-Type: application/json' \
      -d '{"usuario":"operador","clave":"Operador123"}' "$URL/login" >/dev/null
